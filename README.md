@@ -1,0 +1,105 @@
+# D8 Grinder Cooling Model — Arduino UNO Q
+
+Team J · Section 005 · requirements D6/D8 prototype
+
+Predicts how many **consecutive grinding cycles** the redesigned grinder shell
+(ventilation openings + cooling fan) can complete before the motor overheats,
+then checks the prediction against the D6 target of **10 cycles**.
+
+No sensors or board needed to run it: the model is pure C++ and the sketch's
+exact Serial Monitor output can be produced on the laptop.
+
+## What is in here
+
+| File | Purpose |
+| --- | --- |
+| `D8_Grinder_Cooling.ino` | Arduino sketch for the UNO Q; prints the report over Serial |
+| `CoolingModel.h/.cpp` | Portable thermal model (no Arduino dependencies) |
+| `Report.h/.cpp` | Builds the report text shared by the sketch and simulation |
+| `TestCases.h` | The three Iteration 1 trials — **the only file to edit for new CAD numbers** |
+| `test/test_cooling_model.cpp` | 114 unit checks on the model and report |
+| `test/test_sketch.cpp` | Compiles the real `.ino` and checks its Serial output |
+| `test/simulate.cpp` | Prints the Serial Monitor output on the laptop |
+| `Measurements.md` | Which OnShape measurements to grab and how |
+
+## Run it (no board)
+
+```bash
+cd ~/Projects/D8_Grinder_Cooling
+
+make test      # unit tests + stubbed-sketch output test
+make sim       # prints what the Serial Monitor will show
+make compile   # real build for arduino:zephyr:unoq (UNO Q)
+```
+
+`make sim` output on the current numbers:
+
+```
+Case 1: Stock shell (baseline)              ->  5 cycles  FAIL
+Case 2: 25 cm^2 vents + 65 LPM fan          ->  7 cycles  FAIL
+Case 3: 40 cm^2 vents + 95 LPM fan          -> 11 cycles  PASS
+Summary: 1 of 3 cases meet the D6 target
+```
+
+Try your own CAD numbers without editing anything:
+
+```bash
+./build/simulate --volume 1180 --vents 33.5 --fan 95 --label "Measured CAD"
+```
+
+## Run it on the UNO Q
+
+1. Open `D8_Grinder_Cooling.ino` in Arduino IDE.
+2. Board: **Arduino UNO Q** (`arduino:zephyr:unoq`). No libraries needed.
+3. Upload, then open Serial Monitor at **115200 baud**.
+4. The report prints once at reset; the board must be reset to run again.
+
+`Serial.begin(115200)` and `delay(1500)` at the top of `setup()` give the UNO Q
+port time to attach before output starts.
+
+## Model (what the code calculates)
+
+Per grinding cycle the motor adds heat:
+
+```
+Q_cycle = 150 W * 20 s * 0.46 retention = 1380 J
+rise per cycle = Q_cycle / C,  C = 125 J/K  ->  ~11.0 K
+```
+
+Between cycles the shell cools for 45 s with time constant `tau = C / h_eff`:
+
+```
+air changes/min  = (30 * ventArea + fanLpm * 1000 * 0.15) / volume
+h_eff [W/K]      = 0.1077 + 0.04347 * airChangesPerMin
+tau [s]          = C / h_eff
+cooling factor f = exp(-45 / tau)
+```
+
+`kFanUtilisation = 0.15` accounts for the fact that only part of a fan's
+free-air rating crosses the motor inside a small shell. The stock shell
+(40 cm² vents, no fan) is calibrated to the measured D6 baseline of 5 cycles;
+the fan cases then follow from geometry and the fan datasheet.
+
+The thermal cutout is modeled at a **55 K** rise above ambient. Predicted
+cycles is the last cycle completed before that limit is reached. If the
+asymptotic rise stays under the limit, the design is reported as
+`(continuous)` with 99 cycles.
+
+## Where the code outputs go
+
+Serial Monitor lines match the plan's sample:
+
+```
+Predicted Consecutive Cycles: 11
+PASS: Meets D6 Target
+```
+
+Plus diagnostics used for the Iteration 2 decision: air changes/min, thermal
+time constant `tau`, cooling factor vs stock, and peak temperature rise.
+
+## Iteration 2 knobs
+
+Ranked by effect on the model: **fan airflow** (largest), then **vent area**,
+then enclosure volume. A larger fan or better fan placement raises air changes;
+larger/more vents raise passive flow as well. Keep `Measurements.md` in sync
+when the CAD changes.
