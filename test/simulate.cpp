@@ -64,7 +64,7 @@ int main(int argc, char** argv) {
     return runCases(out);
   }
 
-  GrinderConfig custom = {"Measured CAD", 1500.0f, 40.0f, 0.0f};
+  GrinderConfig custom = {"Measured CAD", 420.0f, 25.0f, 65.0f};
   for (int i = 1; i < argc; ++i) {
     const char* arg = argv[i];
     const bool hasValue = (i + 1 < argc);

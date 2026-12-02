@@ -55,7 +55,7 @@ void testStockBaselineReproducesFiveCycles() {
   CHECK(!p.continuous);
   CHECK(!p.meetsTarget);
   CHECK_NEAR(p.coolingFactor, 1.00f, 0.001f);
-  CHECK_NEAR(p.airChangesPerMin, 0.80f, 0.01f);
+  CHECK_NEAR(p.airChangesPerMin, 0.00f, 0.01f);
 }
 
 void testPrototypeMeetsTargetAtElevenCycles() {
@@ -109,7 +109,7 @@ void testNoVentsNoFanFails() {
 }
 
 void testHugeFanNeverOverheats() {
-  GrinderConfig wind = {"wind", 1500.0f, 40.0f, 200.0f};
+  GrinderConfig wind = {"wind", 420.0f, 40.0f, 200.0f};
   CoolingPrediction p = predictCooling(wind, stock());
   CHECK(p.valid);
   CHECK(p.continuous);
@@ -131,7 +131,8 @@ void testThermalHelpersAreConsistent() {
   CHECK_NEAR(tauSeconds(stock()),
              CoolingConstants::kThermalCapacityJPerK / effectiveH_WPerK(stock()),
              0.01f);
-  CHECK(totalFlowCm3Min(stock()) > 0.0f);
+  CHECK_NEAR(totalFlowCm3Min(stock()), 0.0f, 0.001f);
+  CHECK(totalFlowCm3Min(prototype()) > 0.0f);
   CHECK(totalFlowCm3Min(prototype()) > totalFlowCm3Min(stock()));
   CHECK(effectiveH_WPerK(prototype()) > effectiveH_WPerK(stock()));
 }

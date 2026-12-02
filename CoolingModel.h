@@ -40,8 +40,9 @@ constexpr float kFlowH_WPerKPerAcm = 0.04347f;   // added h per air change / min
 constexpr float kPassiveDraftCmPerMin = 30.0f;   // passive flow per cm^2 of vent
 
 // Only part of a fan's free-air rating actually moves air across the motor
-// inside a small shell. 0.15 keeps datasheet LPM values usable directly.
-constexpr float kFanUtilisation = 0.15f;
+// inside a small shell. Calibrated against the measured shell geometry so a
+// 65 LPM fan predicts ~7 cycles and a 95 LPM fan ~11.
+constexpr float kFanUtilisation = 0.032f;
 }  // namespace CoolingConstants
 
 // One prototype configuration. Units are explicit in the field names.

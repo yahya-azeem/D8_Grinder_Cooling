@@ -58,6 +58,15 @@ def main():
     failures += check(abs(result["volume"] - 1000.0) < 1e-6, "cube volume")
     failures += check(abs(result["area"] - 600.0) < 1e-6, "cube area")
     failures += check(np.allclose(result["size"], [10, 10, 10]), "cube bbox")
+    failures += check(mesh_measure.detect_scale(np.array([10.0, 10.0, 10.0])) == 1.0,
+                      "mm scale detection")
+    failures += check(mesh_measure.detect_scale(np.array([0.1, 0.08, 0.18])) == 1000.0,
+                      "metre scale detection")
+    scaled = box_triangles(0.01)
+    scaled_result = mesh_measure.measure(scaled)
+    factor = mesh_measure.detect_scale(scaled_result["size"])
+    failures += check(abs(scaled_result["volume"] * factor ** 3 - 1000.0) < 1e-6,
+                      "metre cube volume in mm^3")
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "cube.stl")

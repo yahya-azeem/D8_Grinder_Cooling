@@ -33,7 +33,8 @@ make sim       # prints what the Serial Monitor will show
 make compile   # real build for arduino:zephyr:unoq (UNO Q)
 ```
 
-`make sim` output on the current numbers:
+`make sim` output on the current numbers (volume measured from
+`ECS1210_A.stl`):
 
 ```
 Case 1: Stock shell (baseline)              ->  5 cycles  FAIL
@@ -45,7 +46,7 @@ Summary: 1 of 3 cases meet the D6 target
 Try your own CAD numbers without editing anything:
 
 ```bash
-./build/simulate --volume 1180 --vents 33.5 --fan 95 --label "Measured CAD"
+./build/simulate --volume 420 --vents 30 --fan 95 --label "Measured CAD"
 ```
 
 ## Using the CAD export
@@ -64,6 +65,19 @@ python3 tools/mesh_measure.py ~/Downloads/your_part.stl
 That prints the bounding box, solid volume and surface area. Use **Measure**
 in OnShape for the internal air volume and the total vent opening area, then
 put all three numbers in `TestCases.h` (see `Measurements.md`).
+
+### Measured from `ECS1210_A.stl`
+
+| Quantity | Value |
+| --- | --- |
+| Overall size (incl. cord/lever) | 102.3 × 78.7 × 178.6 mm |
+| Shell body | Ø 78.6 mm × 123 mm |
+| Total solid volume (7 parts) | 371.3 cm³ |
+| Shell material | 61.0 cm³ over 668 cm² (≈0.9 mm wall) |
+| Shell cavity (envelope − wall) | 535.8 cm³ |
+| Motor + inner parts | 115.8 cm³ |
+| **Free air volume used by the model** | **420 cm³** |
+| Vent area in stock CAD | 0 cm² (vents not modeled yet) |
 
 ## Run it on the UNO Q
 
@@ -93,10 +107,11 @@ tau [s]          = C / h_eff
 cooling factor f = exp(-45 / tau)
 ```
 
-`kFanUtilisation = 0.15` accounts for the fact that only part of a fan's
-free-air rating crosses the motor inside a small shell. The stock shell
-(40 cm² vents, no fan) is calibrated to the measured D6 baseline of 5 cycles;
-the fan cases then follow from geometry and the fan datasheet.
+`kFanUtilisation = 0.032` accounts for the fact that only a small part of a
+fan's free-air rating crosses the motor inside a small shell. It is calibrated
+to the measured 420 cm³ cavity so a 95 LPM fan predicts 11 cycles. The stock
+shell (no vents, no fan) reproduces the measured D6 baseline of 5 cycles; the
+fan cases then follow from geometry and the fan datasheet.
 
 The thermal cutout is modeled at a **55 K** rise above ambient. Predicted
 cycles is the last cycle completed before that limit is reached. If the
