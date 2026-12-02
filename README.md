@@ -21,6 +21,7 @@ exact Serial Monitor output can be produced on the laptop.
 | `test/test_sketch.cpp` | Compiles the real `.ino` and checks its Serial output |
 | `test/simulate.cpp` | Prints the Serial Monitor output on the laptop |
 | `Measurements.md` | Which OnShape measurements to grab and how |
+| `tools/mesh_measure.py` | Measures an exported STL/OBJ (bbox, volume, area) |
 
 ## Run it (no board)
 
@@ -46,6 +47,23 @@ Try your own CAD numbers without editing anything:
 ```bash
 ./build/simulate --volume 1180 --vents 33.5 --fan 95 --label "Measured CAD"
 ```
+
+## Using the CAD export
+
+OnShape's `.x_t` (Parasolid) is a B-rep format that needs a commercial CAD
+kernel to read; free tools cannot open it. Export a mesh instead:
+
+- In OnShape, right-click the Part Studio tab → **Export…** → **STL**
+  (units mm) → download.
+- Then:
+
+```bash
+python3 tools/mesh_measure.py ~/Downloads/your_part.stl
+```
+
+That prints the bounding box, solid volume and surface area. Use **Measure**
+in OnShape for the internal air volume and the total vent opening area, then
+put all three numbers in `TestCases.h` (see `Measurements.md`).
 
 ## Run it on the UNO Q
 
