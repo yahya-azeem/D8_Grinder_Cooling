@@ -58,10 +58,10 @@ void testStockBaselineReproducesFiveCycles() {
   CHECK_NEAR(p.airChangesPerMin, 0.00f, 0.01f);
 }
 
-void testPrototypeMeetsTargetAtElevenCycles() {
+void testPrototypeMeetsTargetAtTenCycles() {
   CoolingPrediction p = predictCooling(prototype(), stock());
   CHECK(p.valid);
-  CHECK(p.completedCycles == 11);
+  CHECK(p.completedCycles == 10);
   CHECK(p.meetsTarget);
   CHECK(p.limitReached);
   CHECK(p.coolingFactor > 3.0f);
@@ -148,7 +148,7 @@ void testIterationTwoValues() {
 
   CoolingPrediction fan = predictCooling(iter2Fan, stock());
   CHECK(fan.valid);
-  CHECK(fan.completedCycles == 15);
+  CHECK(fan.completedCycles == 16);
   CHECK(fan.meetsTarget);
 
   // Iteration 2 must be at least as good as Iteration 1's best case.
@@ -178,9 +178,9 @@ void testReportContainsPlanSampleLines() {
   }
   printSummary(sink, total, passed);
 
-  CHECK(sink.text.find("Predicted Consecutive Cycles: 11") != std::string::npos);
+  CHECK(sink.text.find("Predicted Consecutive Cycles: 10") != std::string::npos);
   CHECK(sink.text.find("Predicted Consecutive Cycles: 13") != std::string::npos);
-  CHECK(sink.text.find("Predicted Consecutive Cycles: 15") != std::string::npos);
+  CHECK(sink.text.find("Predicted Consecutive Cycles: 16") != std::string::npos);
   CHECK(sink.text.find("PASS: Meets D6 Target") != std::string::npos);
   CHECK(sink.text.find("FAIL: Below D6 Target") != std::string::npos);
   CHECK(sink.text.find("Iteration 1: 1 of 3 cases meet the D6 target") !=
@@ -195,7 +195,7 @@ void testReportContainsPlanSampleLines() {
 
 int main() {
   testStockBaselineReproducesFiveCycles();
-  testPrototypeMeetsTargetAtElevenCycles();
+  testPrototypeMeetsTargetAtTenCycles();
   testSmallVentCaseImprovesButStillFails();
   testMoreAirflowNeverReducesCycles();
   testMoreVentAreaNeverReducesCycles();

@@ -1,73 +1,67 @@
 # D9 Test Record — CoolFlow Shell (Team J)
 
-Two tested iterations, three modeled cases each. Every value is the predicted
-number of consecutive grinding cycles before the thermal cutout, compared with
-the D6 target of **10 cycles**.
+Two iterations, three cases each. Values are predicted consecutive grinding
+cycles before the thermal cutout, against the D6 target of **10 cycles**.
 
 ## Setup
 
 | Item | Value |
 | --- | --- |
-| Grinder | Stock ECS 1210 grinder, 150 W motor, 20 s per cycle |
-| CAD | OnShape `ECS1210_A`, exported as `ECS1210_A.stl` (42,992 triangles, watertight) |
-| Free air volume | 420 cm³ (shell cavity 535.8 − internals 115.8) |
-| Fan input | rated LPM from the datasheet |
-| Baseline | 5 cycles measured on the stock shell (D6 test) |
-| Code | `D8_Grinder_Cooling.ino`, Arduino UNO Q (`arduino:zephyr:unoq`) |
+| Grinder | Stock ECS 1210 grinder, 150 W, 20 s per cycle |
+| CAD | OnShape `ECS1210_A` → `ECS1210_A.stl` |
+| Free air volume | 420 cm³ |
+| Vents | 2 × 15 × 15 mm = 4.5 cm² |
+| Fan | 30 × 30 mm, 95–145 LPM rated |
+| Baseline | 5 cycles (D6 test) |
+| Code | `D8_Grinder_Cooling.ino`, Arduino UNO Q |
 | Output | Serial Monitor, 115200 baud |
 
-## Iteration 1 — stock vents replaced by 25 / 40 cm²
+## Iteration 1 — 2 vents, 95 / 120 LPM fan
 
-| Case | Vent area | Fan | Air changes | tau | Cooling factor | Predicted cycles | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 Stock baseline | 0 cm² | none | 0.00 /min | 1161 s | 1.00× | **5** | FAIL |
-| 2 | 25 cm² | 65 LPM | 6.74 /min | 312 s | 3.72× | **7** | FAIL |
-| 3 | 40 cm² | 95 LPM | 10.10 /min | 229 s | 5.07× | **11** | PASS |
+| Case | Fan | Air changes | tau | Cooling factor | Cycles | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 Stock baseline | none | 0.00 /min | 1161 s | 1.00× | **5** | FAIL |
+| 2 | 95 LPM | 7.56 /min | 286 s | 4.05× | **8** | FAIL |
+| 3 | 120 LPM | 9.46 /min | 241 s | 4.82× | **10** | PASS |
 
-**Explanation.** Case 2 adds airflow but not enough: the shell still reaches the
-55 K cutout during cycle 8, so only 7 cycles complete. Case 3 reaches
-10.1 air changes per minute and a 229 s time constant, which is enough to stay
-under the limit until cycle 12; 11 cycles complete and D6 is met.
+**Why.** The two small vents give little passive flow, so the fan does most of
+the work. At 95 LPM the shell still hits 55 K during cycle 9, so 8 cycles
+complete. At 120 LPM the time constant drops to 241 s and cycle 11 is the first
+to trip — 10 cycles, exactly on target.
 
-## Iteration 2 — more vent area and a stronger fan
+## Iteration 2 — stronger 30 mm fan
 
-| Case | Vent area | Fan | Air changes | tau | Cooling factor | Predicted cycles | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 Stock baseline | 0 cm² | none | 0.00 /min | 1161 s | 1.00× | **5** | FAIL |
-| 2 | 45 cm² | 100 LPM | 10.83 /min | 216 s | 5.37× | **13** | PASS |
-| 3 | 40 cm² | 110 LPM | 11.24 /min | 210 s | 5.54× | **15** | PASS |
+| Case | Fan | Air changes | tau | Cooling factor | Cycles | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 Stock baseline | none | 0.00 /min | 1161 s | 1.00× | **5** | FAIL |
+| 2 | 140 LPM | 10.99 /min | 214 s | 5.44× | **13** | PASS |
+| 3 | 145 LPM | 11.37 /min | 208 s | 5.59× | **16** | PASS |
 
-**Explanation.** Increasing the fan from 95 to 110 LPM raises air changes to
-11.24/min and shortens tau to 210 s. The extra cooling moves the trip point from
-cycle 12 to cycle 16, so 15 cycles complete — a 5-cycle margin over D6. Adding
-vent area instead (45 cm², 100 LPM) gives 13 cycles, which shows the fan has the
-larger effect for the same effort.
+**Why.** More fan airflow shortens tau to 214 s and then 208 s. The trip point
+moves out to cycle 14 and cycle 17, so 13 and 16 cycles complete — 3 and 6
+cycles of margin over D6. Vent area is fixed at 4.5 cm², so the change is the
+fan.
 
-## Summary against the D6 requirement
+## Against D6
 
 | Run | Value | Target | Verdict |
 | --- | --- | --- | --- |
-| Stock baseline | 5 cycles | 10 cycles | FAIL |
-| Iteration 1 (best) | 11 cycles | 10 cycles | PASS |
-| Iteration 2 (best) | 15 cycles | 10 cycles | PASS |
+| Stock | 5 cycles | 10 | FAIL |
+| Iteration 1 best | 10 cycles | 10 | PASS |
+| Iteration 2 best | 16 cycles | 10 | PASS |
 
-## Verification performed
+## Checks run
 
 ```bash
 make test    # 126 model checks + 18 sketch checks
-make sim     # reproduces the Serial Monitor report
+make sim     # Serial output on a PC
 make compile # arduino:zephyr:unoq build
 ```
 
-- 126 unit checks on the thermal model, report text and edge cases.
-- 18 checks that run the real `.ino` against a stubbed serial port.
-- UNO Q compile: 91,184 bytes flash (11%), 37,096 bytes RAM (14%).
+UNO Q build: 92,284 bytes flash (11%), 37,452 bytes RAM (14%).
 
-## Limitations
+## Limits
 
-- Values are **modeled** from CAD and the fan datasheet, not measured on the
-  physical grinder. Real trials replace them once the shell is printed.
-- 420 cm³ is derived from the exported STL; if OnShape reports a different
-  enclosed volume, change it in `TestCases.h`.
-- `kFanUtilisation = 0.032` is calibrated to this shell so datasheet LPM values
-  stay usable; it should be re-checked against the first real trial.
+- Values are modeled, not measured on hardware yet.
+- 420 cm³ comes from the STL; swap it if OnShape reports a different volume.
+- Fan ratings assume `kFanUtilisation = 0.032`; re-check on the first real run.

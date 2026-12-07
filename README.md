@@ -42,15 +42,15 @@ make compile   # real build for arduino:zephyr:unoq (UNO Q)
 `ECS1210_A.stl`):
 
 ```
-Iteration 1:  5 (baseline), 7, 11 cycles    -> 1 of 3 meet target
-Iteration 2:  5 (baseline), 13, 15 cycles   -> 2 of 3 meet target
+Iteration 1:  5 (baseline), 8, 10 cycles    -> 1 of 3 meet target
+Iteration 2:  5 (baseline), 13, 16 cycles   -> 2 of 3 meet target
 Overall: 3 of 6 cases meet the D6 target
 ```
 
 Try your own CAD numbers without editing anything:
 
 ```bash
-./build/simulate --volume 420 --vents 30 --fan 95 --label "Measured CAD"
+./build/simulate --volume 420 --vents 4.5 --fan 120 --label "Measured CAD"
 ```
 
 ## Using the CAD export
@@ -80,6 +80,8 @@ That prints the bounding box, solid volume and surface area.
 | Motor + inner parts | 115.8 cm³ |
 | **Free air volume used by the model** | **420 cm³** |
 | Vent area in stock CAD | 0 cm² (vents not modeled yet) |
+| Final vents | 2 × 15 × 15 mm = 4.5 cm² |
+| Fan | 30 × 30 mm, 95–145 LPM rated |
 
 ## Run it on the UNO Q
 

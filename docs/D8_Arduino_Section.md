@@ -20,8 +20,8 @@ modeled inputs.
 | Input | Value | Where it came from |
 | --- | --- | --- |
 | Enclosure air volume | 420 cm³ | `ECS1210_A.stl` exported from OnShape: shell cavity 535.8 cm³ minus motor and inner parts 115.8 cm³ |
-| Vent open area | 25, 40, 45 cm² | planned vent layout in the redesigned shell (the stock CAD has 0 cm² of vents) |
-| Fan rated airflow | 65, 95, 100, 110 LPM | fan datasheet, converted from CFM (1 CFM = 28.32 LPM) |
+| Vent open area | 4.5 cm² | 2 vents, 15 × 15 mm, in the redesigned shell (the stock CAD has 0 cm² of vents) |
+| Fan rated airflow | 95, 120, 140, 145 LPM | 30 × 30 mm fan datasheet, converted from CFM (1 CFM = 28.32 LPM) |
 | Baseline cycles | 5 cycles | measured D6 baseline on the unmodified grinder |
 
 The stock-shell values (0 cm² vents, no fan, 420 cm³) are used as the model's
@@ -60,19 +60,19 @@ from the CAD dimensions and fan rating rather than being assumed.
 
 **Iteration 1**
 
-| Case | Vent area | Fan | Predicted cycles | Result |
+| Case | Vents | Fan | Predicted cycles | Result |
 | --- | --- | --- | --- | --- |
-| 1 — stock shell (baseline) | 0 cm² | none | 5 | FAIL (matches measured baseline) |
-| 2 | 25 cm² | 65 LPM | 7 | FAIL |
-| 3 | 40 cm² | 95 LPM | 11 | PASS |
+| 1 — stock shell (baseline) | none | none | 5 | FAIL (matches measured baseline) |
+| 2 | 2 × 15×15 mm | 95 LPM | 8 | FAIL |
+| 3 | 2 × 15×15 mm | 120 LPM | 10 | PASS |
 
 **Iteration 2**
 
-| Case | Vent area | Fan | Predicted cycles | Result |
+| Case | Vents | Fan | Predicted cycles | Result |
 | --- | --- | --- | --- | --- |
-| 1 — stock shell (baseline) | 0 cm² | none | 5 | FAIL (control) |
-| 2 | 45 cm² | 100 LPM | 13 | PASS |
-| 3 | 40 cm² | 110 LPM | 15 | PASS |
+| 1 — stock shell (baseline) | none | none | 5 | FAIL (control) |
+| 2 | 2 × 15×15 mm | 140 LPM | 13 | PASS |
+| 3 | 2 × 15×15 mm | 145 LPM | 16 | PASS |
 
 **Baseline on unmodified grinder:** yes, 5 cycles.
 
@@ -80,20 +80,17 @@ from the CAD dimensions and fan rating rather than being assumed.
 
 ## Results to record
 
-- Iteration 1: 1 of 3 cases meets the D6 target; the prototype configuration
-  predicts 11 consecutive cycles.
-- Iteration 2: 2 of 3 cases meet the target; the best configuration predicts
-  15 cycles, five above D6.
+- Iteration 1: 1 of 3 cases meets the D6 target; 120 LPM predicts exactly 10 cycles.
+- Iteration 2: 2 of 3 cases meet the target; 145 LPM predicts 16 cycles, six above D6.
 - Model verified two ways: 126 unit checks on the thermal calculations, and the
   real `.ino` compiled for the Arduino UNO Q (11% flash, 14% RAM).
 
 ## Why Iteration 1 failed on one case, and the change made
 
-Case 2 (25 cm² vents, 65 LPM fan) reaches only 10.1 → 6.7 air changes per minute
-and predicts 7 cycles, short of D6. Case 3 shows 40 cm² and 95 LPM reaches the
-target. For Iteration 2 the team increased fan airflow to 110 LPM (largest
-effect in the model) and vent area to 45 cm², which raised the best predicted
-result to 15 cycles.
+With only 4.5 cm² of vent area, passive flow is small, so the fan does the
+work. At 95 LPM the model predicts 8 cycles, short of D6; 120 LPM reaches 10.
+For Iteration 2 the team kept the same vents and raised fan airflow to 145 LPM,
+which lifted the best predicted result to 16 cycles.
 
 ## Build plan / timeline status
 

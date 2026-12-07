@@ -16,8 +16,8 @@ STL analysed: `~/Downloads/ECS1210_A.stl` (42,992 triangles, watertight).
 | Shell cavity | — | 535.8 cm³ | Shell envelope − shell material |
 | Motor + inner parts | — | 115.8 cm³ | 77.3 + 36.9 + 1.4 + 0.2 cm³ |
 | **Internal air volume** | `enclosureVolumeCm3` | **420 cm³** | Cavity − internals |
-| **Vent open area** | `ventAreaCm2` | **0 cm² stock**, 25 / 40 cm² planned | Not modeled in the stock CAD; design parameter |
-| **Fan rated airflow** | `fanFlowLpm` | 65 / 95 LPM | Datasheet LPM (CFM × 28.32) |
+| **Vent open area** | `ventAreaCm2` | **0 cm² stock**, **4.5 cm² final** | Final: 2 vents, 15 × 15 mm |
+| **Fan rated airflow** | `fanFlowLpm` | 95–145 LPM | 30 × 30 mm fan datasheet (CFM × 28.32) |
 | Stock-shell baseline | `kBaselineCycles` | 5 cycles | Measured D6 baseline |
 
 The stock model has no ventilation openings, so the 420 cm³ cavity is the air
@@ -39,22 +39,22 @@ replace 420.0f in `TestCases.h` and re-run `make test && make sim`.
 
 ```cpp
 static const GrinderConfig kIteration1Cases[] = {
-    {"Stock shell (baseline)",                   420.0f,  0.0f,  0.0f},
-    {"Iteration 1 - 25 cm^2 vents + 65 LPM fan", 420.0f, 25.0f, 65.0f},
-    {"Iteration 1 - 40 cm^2 vents + 95 LPM fan", 420.0f, 40.0f, 95.0f},
+    {"Stock shell (baseline)",               420.0f, 0.0f,   0.0f},
+    {"Iteration 1 - 2 vents + 95 LPM fan",   420.0f, 4.5f,  95.0f},
+    {"Iteration 1 - 2 vents + 120 LPM fan",  420.0f, 4.5f, 120.0f},
 };
 
 static const GrinderConfig kIteration2Cases[] = {
-    {"Stock shell (baseline)",                   420.0f,  0.0f,  0.0f},
-    {"Iteration 2 - 45 cm^2 vents + 100 LPM fan",420.0f, 45.0f, 100.0f},
-    {"Iteration 2 - 40 cm^2 vents + 110 LPM fan",420.0f, 40.0f, 110.0f},
+    {"Stock shell (baseline)",               420.0f, 0.0f,   0.0f},
+    {"Iteration 2 - 2 vents + 140 LPM fan",  420.0f, 4.5f, 140.0f},
+    {"Iteration 2 - 2 vents + 145 LPM fan",  420.0f, 4.5f, 145.0f},
 };
 ```
 
 ## Quick check without editing files
 
 ```bash
-./build/simulate --volume 420 --vents 30 --fan 95 --label "Measured CAD"
+./build/simulate --volume 420 --vents 4.5 --fan 120 --label "Measured CAD"
 ```
 
 ## If the measured prediction is below 10
