@@ -20,8 +20,8 @@ modeled inputs.
 | Input | Value | Where it came from |
 | --- | --- | --- |
 | Enclosure air volume | 420 cm³ | `ECS1210_A.stl` exported from OnShape: shell cavity 535.8 cm³ minus motor and inner parts 115.8 cm³ |
-| Vent open area | 25 cm² and 40 cm² | planned vent layout in the redesigned shell (the stock CAD has 0 cm² of vents) |
-| Fan rated airflow | 65 LPM and 95 LPM | fan datasheet, converted from CFM (1 CFM = 28.32 LPM) |
+| Vent open area | 25, 40, 45 cm² | planned vent layout in the redesigned shell (the stock CAD has 0 cm² of vents) |
+| Fan rated airflow | 65, 95, 100, 110 LPM | fan datasheet, converted from CFM (1 CFM = 28.32 LPM) |
 | Baseline cycles | 5 cycles | measured D6 baseline on the unmodified grinder |
 
 The stock-shell values (0 cm² vents, no fan, 420 cm³) are used as the model's
@@ -56,45 +56,55 @@ compared directly to the D6 target of 10. The stock shell is calibrated to the
 measured 5-cycle baseline, so the improvement from vents and the fan follows
 from the CAD dimensions and fan rating rather than being assumed.
 
-**Trials or cases per iteration:** 3
+**Trials or cases per iteration:** 3, run twice (two tested iterations)
+
+**Iteration 1**
 
 | Case | Vent area | Fan | Predicted cycles | Result |
 | --- | --- | --- | --- | --- |
 | 1 — stock shell (baseline) | 0 cm² | none | 5 | FAIL (matches measured baseline) |
-| 2 — Iteration 1 design | 25 cm² | 65 LPM | 7 | FAIL |
-| 3 — prototype design | 40 cm² | 95 LPM | 11 | PASS |
+| 2 | 25 cm² | 65 LPM | 7 | FAIL |
+| 3 | 40 cm² | 95 LPM | 11 | PASS |
+
+**Iteration 2**
+
+| Case | Vent area | Fan | Predicted cycles | Result |
+| --- | --- | --- | --- | --- |
+| 1 — stock shell (baseline) | 0 cm² | none | 5 | FAIL (control) |
+| 2 | 45 cm² | 100 LPM | 13 | PASS |
+| 3 | 40 cm² | 110 LPM | 15 | PASS |
 
 **Baseline on unmodified grinder:** yes, 5 cycles.
 
 ---
 
-## Results to record for Iteration 1
+## Results to record
 
-- Model output: 1 of 3 cases meets the D6 target; the prototype configuration
+- Iteration 1: 1 of 3 cases meets the D6 target; the prototype configuration
   predicts 11 consecutive cycles.
-- The model is verified two ways: 115 unit checks on the thermal calculations,
-  and the real `.ino` compiled for the Arduino UNO Q (11% flash, 14% RAM).
-- The same report can be reproduced without hardware with `make sim`, and the
-  sketch prints it over Serial when the UNO Q is connected.
+- Iteration 2: 2 of 3 cases meet the target; the best configuration predicts
+  15 cycles, five above D6.
+- Model verified two ways: 126 unit checks on the thermal calculations, and the
+  real `.ino` compiled for the Arduino UNO Q (11% flash, 14% RAM).
 
-## Likely change before Iteration 2
+## Why Iteration 1 failed on one case, and the change made
 
-Case 2 (25 cm² vents, 65 LPM fan) predicts only 7 cycles, so it does not meet
-D6. Case 3 shows the target is reachable with 40 cm² of vent area and a 95 LPM
-fan. Before Iteration 2, increase the vent area or the fan airflow (the model
-ranks fan airflow as the largest effect, then vent area), update `TestCases.h`,
-and re-run the three trials.
+Case 2 (25 cm² vents, 65 LPM fan) reaches only 10.1 → 6.7 air changes per minute
+and predicts 7 cycles, short of D6. Case 3 shows 40 cm² and 95 LPM reaches the
+target. For Iteration 2 the team increased fan airflow to 110 LPM (largest
+effect in the model) and vent area to 45 cm², which raised the best predicted
+result to 15 cycles.
 
 ## Build plan / timeline status
 
 | Step | Owner | Planned | Status |
 | --- | --- | --- | --- |
 | 5. Develop Arduino model and calculations | Anthony, Muhammad | Nov 29 | Done — model, sketch and tests in this repo |
-| 6. Run 3 test cases and record outputs | Team | Dec 1 | Done — 5 / 7 / 11 cycles recorded |
+| 6. Run 3 test cases and record outputs | Team | Dec 1 | Done for both iterations — values in `docs/Test_Record.md` |
 
 ## Materials and equipment note
 
-No extra hardware is needed for this iteration. The Arduino IDE (already owned)
-and the Arduino UNO Q are used to compile and run the sketch; no sensors or
-wiring are required because the inputs are modeled from CAD and the fan
+No extra hardware is needed for the modeled iteration. The Arduino IDE (already
+owned) and the Arduino UNO Q are used to compile and run the sketch; no sensors
+or wiring are required because the inputs are modeled from CAD and the fan
 datasheet.

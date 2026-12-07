@@ -1,10 +1,11 @@
-# D8 Grinder Cooling Model — Arduino UNO Q
+# CoolFlow Shell — grinder cooling model (Arduino UNO Q)
 
-Team J · Section 005 · requirements D6/D8 prototype
+Team J · Section 005 · D6/D8/D9 prototype
 
 Predicts how many **consecutive grinding cycles** the redesigned grinder shell
 (ventilation openings + cooling fan) can complete before the motor overheats,
-then checks the prediction against the D6 target of **10 cycles**.
+and checks each result against the D6 target of **10 cycles**. Two iterations,
+three cases each, are recorded.
 
 No sensors or board needed to run it: the model is pure C++ and the sketch's
 exact Serial Monitor output can be produced on the laptop.
@@ -16,12 +17,16 @@ exact Serial Monitor output can be produced on the laptop.
 | `D8_Grinder_Cooling.ino` | Arduino sketch for the UNO Q; prints the report over Serial |
 | `CoolingModel.h/.cpp` | Portable thermal model (no Arduino dependencies) |
 | `Report.h/.cpp` | Builds the report text shared by the sketch and simulation |
-| `TestCases.h` | The three Iteration 1 trials — **the only file to edit for new CAD numbers** |
-| `test/test_cooling_model.cpp` | 114 unit checks on the model and report |
+| `TestCases.h` | The two iterations' cases — **the only file to edit for new CAD numbers** |
+| `test/test_cooling_model.cpp` | 126 unit checks on the model and report |
 | `test/test_sketch.cpp` | Compiles the real `.ino` and checks its Serial output |
 | `test/simulate.cpp` | Prints the Serial Monitor output on the laptop |
-| `Measurements.md` | Which OnShape measurements to grab and how |
 | `tools/mesh_measure.py` | Measures an exported STL/OBJ (bbox, volume, area) |
+| `docs/Design_Sketch.svg/.pdf/.png` | Dimensioned sketch + materials table |
+| `docs/D9_Five_Slide_Deck.pdf` | Five-slide showcase deck (18 s per slide) |
+| `docs/Test_Record.md` | Two iterations, values, explanations |
+| `docs/D8_Arduino_Section.md` | Paste-ready text for the D8 written plan |
+| `Measurements.md` | Where each CAD number came from |
 
 ## Run it (no board)
 
@@ -37,10 +42,9 @@ make compile   # real build for arduino:zephyr:unoq (UNO Q)
 `ECS1210_A.stl`):
 
 ```
-Case 1: Stock shell (baseline)              ->  5 cycles  FAIL
-Case 2: 25 cm^2 vents + 65 LPM fan          ->  7 cycles  FAIL
-Case 3: 40 cm^2 vents + 95 LPM fan          -> 11 cycles  PASS
-Summary: 1 of 3 cases meet the D6 target
+Iteration 1:  5 (baseline), 7, 11 cycles    -> 1 of 3 meet target
+Iteration 2:  5 (baseline), 13, 15 cycles   -> 2 of 3 meet target
+Overall: 3 of 6 cases meet the D6 target
 ```
 
 Try your own CAD numbers without editing anything:
@@ -62,9 +66,7 @@ kernel to read; free tools cannot open it. Export a mesh instead:
 python3 tools/mesh_measure.py ~/Downloads/your_part.stl
 ```
 
-That prints the bounding box, solid volume and surface area. Use **Measure**
-in OnShape for the internal air volume and the total vent opening area, then
-put all three numbers in `TestCases.h` (see `Measurements.md`).
+That prints the bounding box, solid volume and surface area.
 
 ### Measured from `ECS1210_A.stl`
 
@@ -86,9 +88,6 @@ put all three numbers in `TestCases.h` (see `Measurements.md`).
 3. Upload, then open Serial Monitor at **115200 baud**.
 4. The report prints once at reset; the board must be reset to run again.
 
-`Serial.begin(115200)` and `delay(1500)` at the top of `setup()` give the UNO Q
-port time to attach before output starts.
-
 ## Model (what the code calculates)
 
 Per grinding cycle the motor adds heat:
@@ -101,7 +100,7 @@ rise per cycle = Q_cycle / C,  C = 125 J/K  ->  ~11.0 K
 Between cycles the shell cools for 45 s with time constant `tau = C / h_eff`:
 
 ```
-air changes/min  = (30 * ventArea + fanLpm * 1000 * 0.15) / volume
+air changes/min  = (30 * ventArea + fanLpm * 1000 * 0.032) / volume
 h_eff [W/K]      = 0.1077 + 0.04347 * airChangesPerMin
 tau [s]          = C / h_eff
 cooling factor f = exp(-45 / tau)
@@ -118,6 +117,26 @@ cycles is the last cycle completed before that limit is reached. If the
 asymptotic rise stays under the limit, the design is reported as
 `(continuous)` with 99 cycles.
 
+## D9 checklist
+
+| Requirement | Where |
+| --- | --- |
+| New requirement, branded, target with units | `docs/D9_Five_Slide_Deck.pdf` slide 1 |
+| Why this requirement (evidence) | slide 2 |
+| Why this idea (D7 Pugh) | slide 3 |
+| How you test it (inputs, code, output) | slide 4, this README |
+| Results next to target + next step | slide 5, `docs/Test_Record.md` |
+| Two tested iterations, each with a value | `docs/Test_Record.md` |
+| Design sketch: dimensions, materials | `docs/Design_Sketch.pdf` |
+| Code or CAD model | repo + `cad/ECS1210_A.stl` |
+| Advance every 15–20 s and loop | deck PDF has 18 s per slide; enable loop in the viewer |
+
+Rebuild the deck and sketch after edits:
+
+```bash
+./tools/build_docs.sh
+```
+
 ## Where the code outputs go
 
 Serial Monitor lines match the plan's sample:
@@ -129,10 +148,3 @@ PASS: Meets D6 Target
 
 Plus diagnostics used for the Iteration 2 decision: air changes/min, thermal
 time constant `tau`, cooling factor vs stock, and peak temperature rise.
-
-## Iteration 2 knobs
-
-Ranked by effect on the model: **fan airflow** (largest), then **vent area**,
-then enclosure volume. A larger fan or better fan placement raises air changes;
-larger/more vents raise passive flow as well. Keep `Measurements.md` in sync
-when the CAD changes.

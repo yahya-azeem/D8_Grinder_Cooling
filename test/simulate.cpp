@@ -41,17 +41,31 @@ bool parseFloat(const char* text, float* out) {
 int runCases(TextSink& out) {
   const GrinderConfig& baseline = TestCases::baseline();
   int passed = 0;
+  int total = 0;
 
   printHeader(out, baseline);
 
-  for (int i = 0; i < TestCases::kCount; ++i) {
-    const GrinderConfig& config = TestCases::kCases[i];
-    CoolingPrediction prediction = predictCooling(config, baseline);
-    printCase(out, i + 1, config, prediction);
-    if (prediction.meetsTarget) ++passed;
+  for (int iter = 0; iter < TestCases::kIterationCount; ++iter) {
+    const TestCases::TestIteration& iteration = TestCases::kIterations[iter];
+    int iterationPassed = 0;
+
+    printIterationTitle(out, iter + 1);
+
+    for (int i = 0; i < iteration.caseCount; ++i) {
+      const GrinderConfig& config = iteration.cases[i];
+      CoolingPrediction prediction = predictCooling(config, baseline);
+      printCase(out, i + 1, config, prediction);
+      ++total;
+      if (prediction.meetsTarget) {
+        ++passed;
+        ++iterationPassed;
+      }
+    }
+
+    printIterationSummary(out, iter + 1, iteration.caseCount, iterationPassed);
   }
 
-  printSummary(out, TestCases::kCount, passed);
+  printSummary(out, total, passed);
   return EXIT_SUCCESS;
 }
 

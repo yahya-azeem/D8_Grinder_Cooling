@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <style>
+    .t { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #1f2933; }
+    .h { font-size: 30px; font-weight: 700; fill: #14532d; }
+    .sub { font-size: 16px; fill: #52606d; }
+    .lbl { font-size: 15px; }
+    .dim { font-size: 14px; fill: #b91c1c; }
+    .box { fill: #ffffff; stroke: #cbd2d9; stroke-width: 1.5; }
+    .body { fill: #e6f4ea; stroke: #14532d; stroke-width: 3; }
+    .slot { fill: #14532d; }
+    .dash { fill: none; stroke: #b91c1c; stroke-width: 2; stroke-dasharray: 8 6; }
+    .dimline { stroke: #b91c1c; stroke-width: 1.5; }
+    table { font-size: 15px; }
+    td, th { padding: 6px 8px; border-bottom: 1px solid #d9e2ec; text-align: left; }
+    th { color: #14532d; }
+  </style>
+
+  <rect width="1400" height="900" fill="#fbfbf9"/>
+  <text class="t h" x="60" y="60">CoolFlow Shell — Design Sketch (Iteration 2)</text>
+  <text class="t sub" x="60" y="88">Team J · ECS 1210 · grinder outer shell with ventilation openings and a rear cooling fan</text>
+
+  <!-- ================= FRONT VIEW ================= -->
+  <text class="t lbl" x="150" y="125" font-weight="700">FRONT VIEW</text>
+
+  <!-- body: 78.6 mm wide (251 px), 178.6 mm tall (572 px) -->
+  <rect class="body" x="150" y="140" width="251" height="572" rx="34"/>
+  <!-- top cap seam at 55 mm from top -->
+  <line x1="152" y1="316" x2="399" y2="316" stroke="#14532d" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- 24 vent slots, 18 x 8 mm -->
+  <g>
+    <rect class="slot" x="131" y="400" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="400" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="400" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="400" width="58" height="26" rx="13"/>
+    <rect class="slot" x="131" y="450" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="450" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="450" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="450" width="58" height="26" rx="13"/>
+    <rect class="slot" x="131" y="500" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="500" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="500" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="500" width="58" height="26" rx="13"/>
+    <rect class="slot" x="131" y="550" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="550" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="550" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="550" width="58" height="26" rx="13"/>
+    <rect class="slot" x="131" y="600" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="600" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="600" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="600" width="58" height="26" rx="13"/>
+    <rect class="slot" x="131" y="650" width="58" height="26" rx="13"/>
+    <rect class="slot" x="197" y="650" width="58" height="26" rx="13"/>
+    <rect class="slot" x="263" y="650" width="58" height="26" rx="13"/>
+    <rect class="slot" x="329" y="650" width="58" height="26" rx="13"/>
+  </g>
+
+  <!-- cable -->
+  <path d="M 330 700 C 380 720 400 760 470 770" fill="none" stroke="#1f2933" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- height dimension -->
+  <line class="dimline" x1="460" y1="140" x2="460" y2="712"/>
+  <line class="dimline" x1="452" y1="140" x2="468" y2="140"/>
+  <line class="dimline" x1="452" y1="712" x2="468" y2="712"/>
+  <text class="t dim" x="470" y="430">178.6 mm</text>
+
+  <!-- diameter dimension -->
+  <line class="dimline" x1="150" y1="740" x2="401" y2="740"/>
+  <line class="dimline" x1="150" y1="732" x2="150" y2="748"/>
+  <line class="dimline" x1="401" y1="732" x2="401" y2="748"/>
+  <text class="t dim" x="215" y="765">Ø 78.6 mm</text>
+
+  <!-- shell height -->
+  <line class="dimline" x1="424" y1="316" x2="424" y2="712"/>
+  <line class="dimline" x1="416" y1="316" x2="432" y2="316"/>
+  <line class="dimline" x1="416" y1="712" x2="432" y2="712"/>
+  <text class="t dim" x="452" y="535" transform="rotate(90 452 535)">123 mm shell</text>
+
+  <text class="t lbl" x="150" y="800">24 vent slots · 18 × 8 mm · 34.6 cm²</text>
+  <text class="t lbl" x="150" y="824">Rear fan opening adds 12.6 cm² → 47 cm² total airflow area</text>
+
+  <!-- ================= TOP VIEW ================= -->
+  <text class="t lbl" x="560" y="125" font-weight="700">TOP VIEW</text>
+  <circle cx="680" cy="300" r="126" fill="#e6f4ea" stroke="#14532d" stroke-width="3"/>
+  <circle cx="680" cy="300" r="123" fill="none" stroke="#14532d" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- fan on rear face, offset -->
+  <circle class="dash" cx="680" cy="350" r="64"/>
+  <text class="t dim" x="748" y="345">Ø 40 mm fan</text>
+  <text class="t dim" x="748" y="365">(rear face)</text>
+  <!-- diameter dim -->
+  <line class="dimline" x1="554" y1="460" x2="806" y2="460"/>
+  <line class="dimline" x1="554" y1="452" x2="554" y2="468"/>
+  <line class="dimline" x1="806" y1="452" x2="806" y2="468"/>
+  <text class="t dim" x="630" y="487">Ø 78.6 mm</text>
+  <text class="t lbl" x="560" y="530">Wall thickness 0.9 mm (prototype print)</text>
+
+  <!-- material callout -->
+  <rect class="box" x="560" y="570" width="300" height="180" rx="8"/>
+  <text class="t lbl" x="578" y="600" font-weight="700">Prototype</text>
+  <text class="t lbl" x="578" y="624">PETG, 3D printed, 0.9 mm wall</text>
+  <text class="t lbl" x="578" y="648">Integrated M3 bosses for fan</text>
+  <text class="t lbl" x="578" y="672">40 × 40 × 10 mm fan, 110 LPM</text>
+  <text class="t lbl" x="578" y="696">Target: 10+ consecutive cycles</text>
+
+  <!-- ================= MATERIALS TABLE ================= -->
+  <rect class="box" x="900" y="140" width="440" height="580" rx="10"/>
+  <text class="t h" x="925" y="182" font-size="24">Materials &amp; dimensions</text>
+
+  <line x1="925" y1="205" x2="1315" y2="205" stroke="#14532d" stroke-width="2"/>
+  <text class="t lbl" x="925" y="228" font-weight="700" font-size="14">Item</text>
+  <text class="t lbl" x="1045" y="228" font-weight="700" font-size="14">Prototype</text>
+  <text class="t lbl" x="1210" y="228" font-weight="700" font-size="14">Final</text>
+
+  <text class="t lbl" x="925" y="258" font-size="14">Outer shell</text>
+  <text class="t lbl" x="1045" y="258" font-size="14">PETG, printed</text>
+  <text class="t lbl" x="1210" y="258" font-size="14">PC/ABS, moulded</text>
+
+  <text class="t lbl" x="925" y="288" font-size="14">Wall</text>
+  <text class="t lbl" x="1045" y="288" font-size="14">0.9 mm</text>
+  <text class="t lbl" x="1210" y="288" font-size="14">1.5 mm</text>
+
+  <text class="t lbl" x="925" y="318" font-size="14">Fan mount</text>
+  <text class="t lbl" x="1045" y="318" font-size="14">M3 bosses</text>
+  <text class="t lbl" x="1210" y="318" font-size="14">Brass inserts</text>
+
+  <text class="t lbl" x="925" y="348" font-size="14">Fan</text>
+  <text class="t lbl" x="1045" y="348" font-size="14">40×40×10, 110 LPM</text>
+  <text class="t lbl" x="1210" y="348" font-size="14">Same, 12 V</text>
+
+  <text class="t lbl" x="925" y="378" font-size="14">Vents</text>
+  <text class="t lbl" x="1045" y="378" font-size="14">24 slots, 18×8 mm</text>
+  <text class="t lbl" x="1210" y="378" font-size="14">Same, moulded</text>
+
+  <text class="t lbl" x="925" y="408" font-size="14">Base</text>
+  <text class="t lbl" x="1045" y="408" font-size="14">Stock reused</text>
+  <text class="t lbl" x="1210" y="408" font-size="14">PC/ABS, snap fit</text>
+  <line x1="925" y1="420" x2="1315" y2="420" stroke="#d9e2ec" stroke-width="1"/>
+
+  <text class="t lbl" x="925" y="452" font-weight="700">Why these materials</text>
+  <text class="t lbl" x="925" y="478">PETG prints cleanly and survives ~70 °C,</text>
+  <text class="t lbl" x="925" y="502">enough for the prototype fan test.</text>
+  <text class="t lbl" x="925" y="534">PC/ABS keeps stiffness and impact strength</text>
+  <text class="t lbl" x="925" y="558">at motor temperatures for the final part.</text>
+
+  <text class="t lbl" x="925" y="600" font-weight="700">Key dimensions</text>
+  <text class="t lbl" x="925" y="626">Body Ø 78.6 mm · overall height 178.6 mm</text>
+  <text class="t lbl" x="925" y="650">Shell section 123 mm · wall 0.9 mm</text>
+  <text class="t lbl" x="925" y="674">Vent slot 18 × 8 mm · 24 slots</text>
+  <text class="t lbl" x="925" y="698">Fan opening Ø 40 mm, rear face</text>
+
+  <text class="t sub" x="60" y="880">Modeled in OnShape (ECS1210_A) · dimensions measured from the exported STL · sketch is illustrative, not to exact scale.</text>
+</svg>

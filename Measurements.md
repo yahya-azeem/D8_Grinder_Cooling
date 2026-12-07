@@ -38,10 +38,16 @@ replace 420.0f in `TestCases.h` and re-run `make test && make sim`.
 `TestCases.h` is the only file to edit:
 
 ```cpp
-static const GrinderConfig kCases[] = {
+static const GrinderConfig kIteration1Cases[] = {
     {"Stock shell (baseline)",                   420.0f,  0.0f,  0.0f},
     {"Iteration 1 - 25 cm^2 vents + 65 LPM fan", 420.0f, 25.0f, 65.0f},
-    {"Prototype - 40 cm^2 vents + 95 LPM fan",   420.0f, 40.0f, 95.0f},
+    {"Iteration 1 - 40 cm^2 vents + 95 LPM fan", 420.0f, 40.0f, 95.0f},
+};
+
+static const GrinderConfig kIteration2Cases[] = {
+    {"Stock shell (baseline)",                   420.0f,  0.0f,  0.0f},
+    {"Iteration 2 - 45 cm^2 vents + 100 LPM fan",420.0f, 45.0f, 100.0f},
+    {"Iteration 2 - 40 cm^2 vents + 110 LPM fan",420.0f, 40.0f, 110.0f},
 };
 ```
 

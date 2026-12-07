@@ -43,9 +43,9 @@ class StringSink : public TextSink {
   std::string text;
 };
 
-const GrinderConfig& stock() { return TestCases::kCases[0]; }
-const GrinderConfig& smallVents() { return TestCases::kCases[1]; }
-const GrinderConfig& prototype() { return TestCases::kCases[2]; }
+const GrinderConfig& stock() { return TestCases::kIteration1Cases[0]; }
+const GrinderConfig& smallVents() { return TestCases::kIteration1Cases[1]; }
+const GrinderConfig& prototype() { return TestCases::kIteration1Cases[2]; }
 
 void testStockBaselineReproducesFiveCycles() {
   CoolingPrediction p = predictCooling(stock(), stock());
@@ -137,22 +137,57 @@ void testThermalHelpersAreConsistent() {
   CHECK(effectiveH_WPerK(prototype()) > effectiveH_WPerK(stock()));
 }
 
+void testIterationTwoValues() {
+  const GrinderConfig& iter2Vents = TestCases::kIteration2Cases[1];
+  const GrinderConfig& iter2Fan = TestCases::kIteration2Cases[2];
+
+  CoolingPrediction vents = predictCooling(iter2Vents, stock());
+  CHECK(vents.valid);
+  CHECK(vents.completedCycles == 13);
+  CHECK(vents.meetsTarget);
+
+  CoolingPrediction fan = predictCooling(iter2Fan, stock());
+  CHECK(fan.valid);
+  CHECK(fan.completedCycles == 15);
+  CHECK(fan.meetsTarget);
+
+  // Iteration 2 must be at least as good as Iteration 1's best case.
+  CHECK(fan.completedCycles > predictCooling(prototype(), stock()).completedCycles);
+}
+
 void testReportContainsPlanSampleLines() {
   StringSink sink;
   const GrinderConfig& baseline = stock();
+  int total = 0;
   int passed = 0;
   printHeader(sink, baseline);
-  for (int i = 0; i < TestCases::kCount; ++i) {
-    CoolingPrediction p = predictCooling(TestCases::kCases[i], baseline);
-    printCase(sink, i + 1, TestCases::kCases[i], p);
-    if (p.meetsTarget) ++passed;
+  for (int iter = 0; iter < TestCases::kIterationCount; ++iter) {
+    const TestCases::TestIteration& iteration = TestCases::kIterations[iter];
+    int iterationPassed = 0;
+    printIterationTitle(sink, iter + 1);
+    for (int i = 0; i < iteration.caseCount; ++i) {
+      CoolingPrediction p = predictCooling(iteration.cases[i], baseline);
+      printCase(sink, i + 1, iteration.cases[i], p);
+      ++total;
+      if (p.meetsTarget) {
+        ++passed;
+        ++iterationPassed;
+      }
+    }
+    printIterationSummary(sink, iter + 1, iteration.caseCount, iterationPassed);
   }
-  printSummary(sink, TestCases::kCount, passed);
+  printSummary(sink, total, passed);
 
   CHECK(sink.text.find("Predicted Consecutive Cycles: 11") != std::string::npos);
+  CHECK(sink.text.find("Predicted Consecutive Cycles: 13") != std::string::npos);
+  CHECK(sink.text.find("Predicted Consecutive Cycles: 15") != std::string::npos);
   CHECK(sink.text.find("PASS: Meets D6 Target") != std::string::npos);
   CHECK(sink.text.find("FAIL: Below D6 Target") != std::string::npos);
-  CHECK(sink.text.find("Summary: 1 of 3 cases meet the D6 target") !=
+  CHECK(sink.text.find("Iteration 1: 1 of 3 cases meet the D6 target") !=
+        std::string::npos);
+  CHECK(sink.text.find("Iteration 2: 2 of 3 cases meet the D6 target") !=
+        std::string::npos);
+  CHECK(sink.text.find("Overall: 3 of 6 cases meet the D6 target") !=
         std::string::npos);
 }
 
@@ -168,6 +203,7 @@ int main() {
   testHugeFanNeverOverheats();
   testInvalidGeometryIsRejected();
   testThermalHelpersAreConsistent();
+  testIterationTwoValues();
   testReportContainsPlanSampleLines();
 
   if (g_failures == 0) {

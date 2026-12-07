@@ -13,6 +13,9 @@ class TextSink {
 };
 
 void printHeader(TextSink& out, const GrinderConfig& baseline);
+void printIterationTitle(TextSink& out, int iteration);
 void printCase(TextSink& out, int caseNumber, const GrinderConfig& config,
                const CoolingPrediction& prediction);
+void printIterationSummary(TextSink& out, int iteration, int caseCount,
+                           int passedCount);
 void printSummary(TextSink& out, int caseCount, int passedCount);

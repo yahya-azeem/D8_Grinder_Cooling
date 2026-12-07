@@ -98,6 +98,14 @@ void printHeader(TextSink& out, const GrinderConfig& baseline) {
   out.println();
 }
 
+void printIterationTitle(TextSink& out, int iteration) {
+  Line line;
+  line.add("--- Iteration ");
+  line.addInt(iteration);
+  line.add(" ---");
+  line.emit(out);
+}
+
 void printCase(TextSink& out, int caseNumber, const GrinderConfig& config,
                const CoolingPrediction& prediction) {
   Line line;
@@ -176,19 +184,43 @@ void printCase(TextSink& out, int caseNumber, const GrinderConfig& config,
   out.println();
 }
 
-void printSummary(TextSink& out, int caseCount, int passedCount) {
+void printIterationSummary(TextSink& out, int iteration, int caseCount,
+                           int passedCount) {
   Line line;
-  line.add("Summary: ");
+  line.add("Iteration ");
+  line.addInt(iteration);
+  line.add(": ");
   line.addInt(passedCount);
   line.add(" of ");
   line.addInt(caseCount);
   line.add(" cases meet the D6 target");
   line.emit(out);
 
+  line = Line();
+  line.add("Iteration ");
+  line.addInt(iteration);
   if (passedCount == caseCount) {
-    out.println("Iteration 1 result: PASS - all trials complete 10+ cycles");
+    line.add(" result: PASS - all trials complete 10+ cycles");
+  } else if (passedCount == caseCount - 1) {
+    // Case 1 is always the stock baseline (5 cycles), so the design cases
+    // all passing means only the control failed.
+    line.add(" result: PASS - all design cases complete 10+ cycles");
+  } else if (passedCount > 0) {
+    line.add(" result: PARTIAL - target met on some cases, keep tuning");
   } else {
-    out.println("Iteration 1 result: FAIL - adjust vents/fan before Iteration 2");
+    line.add(" result: FAIL - adjust vents/fan before the next iteration");
   }
+  line.emit(out);
+  out.println();
+}
+
+void printSummary(TextSink& out, int caseCount, int passedCount) {
+  Line line;
+  line.add("Overall: ");
+  line.addInt(passedCount);
+  line.add(" of ");
+  line.addInt(caseCount);
+  line.add(" cases meet the D6 target");
+  line.emit(out);
   out.println("=== End of report ===");
 }

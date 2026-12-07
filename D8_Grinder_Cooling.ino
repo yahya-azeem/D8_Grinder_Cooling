@@ -60,28 +60,41 @@ float readSensorRiseK(float ambientC) {
 void runModel() {
   const GrinderConfig& baseline = TestCases::baseline();
   int passed = 0;
+  int total = 0;
 
   printHeader(serialSink, baseline);
 
-  for (int i = 0; i < TestCases::kCount; ++i) {
-    const GrinderConfig& config = TestCases::kCases[i];
-    CoolingPrediction prediction = predictCooling(config, baseline);
+  for (int iter = 0; iter < TestCases::kIterationCount; ++iter) {
+    const TestCases::TestIteration& iteration = TestCases::kIterations[iter];
+    int iterationPassed = 0;
 
-    printCase(serialSink, i + 1, config, prediction);
+    printIterationTitle(serialSink, iter + 1);
+
+    for (int i = 0; i < iteration.caseCount; ++i) {
+      const GrinderConfig& config = iteration.cases[i];
+      CoolingPrediction prediction = predictCooling(config, baseline);
+
+      printCase(serialSink, i + 1, config, prediction);
 
 #if USE_TEMP_SENSOR
-    float rise = readSensorRiseK(22.0f);
-    Serial.print("  Measured rise    : ");
-    Serial.print(rise, 1);
-    Serial.println(" K");
+      float rise = readSensorRiseK(22.0f);
+      Serial.print("  Measured rise    : ");
+      Serial.print(rise, 1);
+      Serial.println(" K");
 #endif
 
-    if (prediction.meetsTarget) {
-      ++passed;
+      ++total;
+      if (prediction.meetsTarget) {
+        ++passed;
+        ++iterationPassed;
+      }
     }
+
+    printIterationSummary(serialSink, iter + 1, iteration.caseCount,
+                          iterationPassed);
   }
 
-  printSummary(serialSink, TestCases::kCount, passed);
+  printSummary(serialSink, total, passed);
 }
 
 void setup() {
