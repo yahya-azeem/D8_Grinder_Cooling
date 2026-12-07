@@ -1,0 +1,209 @@
+<!doctype html><meta charset='utf-8'><style>
+@page { size: Letter; margin: 0.6in; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #1f2933;
+       font-size: 11px; line-height: 1.45; }
+h1 { font-size: 22px; color: #14532d; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #14532d; margin: 18px 0 6px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; }
+th, td { border: 1px solid #cbd2d9; padding: 4px 6px; text-align: left; }
+th { background: #ecfdf5; color: #14532d; }
+code { background: #f0f4f8; padding: 1px 4px; border-radius: 3px; }
+pre { background: #0f172a; color: #d1fae5; padding: 8px 10px; border-radius: 6px;
+      font-size: 10px; overflow-x: auto; }
+blockquote { border-left: 3px solid #a7f3d0; margin: 8px 0; padding-left: 10px; color: #52606d; }
+</style><h1>D9 Test Record — CoolFlow Shell (Team J)</h1>
+<p>Two tested iterations, three modeled cases each. Every value is the predicted
+number of consecutive grinding cycles before the thermal cutout, compared with
+the D6 target of <strong>10 cycles</strong>.</p>
+<h2>Setup</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grinder</td>
+<td>Stock ECS 1210 grinder, 150 W motor, 20 s per cycle</td>
+</tr>
+<tr>
+<td>CAD</td>
+<td>OnShape <code>ECS1210_A</code>, exported as <code>ECS1210_A.stl</code> (42,992 triangles, watertight)</td>
+</tr>
+<tr>
+<td>Free air volume</td>
+<td>420 cm³ (shell cavity 535.8 − internals 115.8)</td>
+</tr>
+<tr>
+<td>Fan input</td>
+<td>rated LPM from the datasheet</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>5 cycles measured on the stock shell (D6 test)</td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>D8_Grinder_Cooling.ino</code>, Arduino UNO Q (<code>arduino:zephyr:unoq</code>)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Serial Monitor, 115200 baud</td>
+</tr>
+</tbody>
+</table>
+<h2>Iteration 1 — stock vents replaced by 25 / 40 cm²</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Vent area</th>
+<th>Fan</th>
+<th>Air changes</th>
+<th>tau</th>
+<th>Cooling factor</th>
+<th>Predicted cycles</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Stock baseline</td>
+<td>0 cm²</td>
+<td>none</td>
+<td>0.00 /min</td>
+<td>1161 s</td>
+<td>1.00×</td>
+<td><strong>5</strong></td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25 cm²</td>
+<td>65 LPM</td>
+<td>6.74 /min</td>
+<td>312 s</td>
+<td>3.72×</td>
+<td><strong>7</strong></td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40 cm²</td>
+<td>95 LPM</td>
+<td>10.10 /min</td>
+<td>229 s</td>
+<td>5.07×</td>
+<td><strong>11</strong></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explanation.</strong> Case 2 adds airflow but not enough: the shell still reaches the
+55 K cutout during cycle 8, so only 7 cycles complete. Case 3 reaches
+10.1 air changes per minute and a 229 s time constant, which is enough to stay
+under the limit until cycle 12; 11 cycles complete and D6 is met.</p>
+<h2>Iteration 2 — more vent area and a stronger fan</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Vent area</th>
+<th>Fan</th>
+<th>Air changes</th>
+<th>tau</th>
+<th>Cooling factor</th>
+<th>Predicted cycles</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Stock baseline</td>
+<td>0 cm²</td>
+<td>none</td>
+<td>0.00 /min</td>
+<td>1161 s</td>
+<td>1.00×</td>
+<td><strong>5</strong></td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>45 cm²</td>
+<td>100 LPM</td>
+<td>10.83 /min</td>
+<td>216 s</td>
+<td>5.37×</td>
+<td><strong>13</strong></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40 cm²</td>
+<td>110 LPM</td>
+<td>11.24 /min</td>
+<td>210 s</td>
+<td>5.54×</td>
+<td><strong>15</strong></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explanation.</strong> Increasing the fan from 95 to 110 LPM raises air changes to
+11.24/min and shortens tau to 210 s. The extra cooling moves the trip point from
+cycle 12 to cycle 16, so 15 cycles complete — a 5-cycle margin over D6. Adding
+vent area instead (45 cm², 100 LPM) gives 13 cycles, which shows the fan has the
+larger effect for the same effort.</p>
+<h2>Summary against the D6 requirement</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Value</th>
+<th>Target</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock baseline</td>
+<td>5 cycles</td>
+<td>10 cycles</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>Iteration 1 (best)</td>
+<td>11 cycles</td>
+<td>10 cycles</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Iteration 2 (best)</td>
+<td>15 cycles</td>
+<td>10 cycles</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>Verification performed</h2>
+<pre><code class="language-bash">make test    # 126 model checks + 18 sketch checks
+make sim     # reproduces the Serial Monitor report
+make compile # arduino:zephyr:unoq build
+</code></pre>
+<ul>
+<li>126 unit checks on the thermal model, report text and edge cases.</li>
+<li>18 checks that run the real <code>.ino</code> against a stubbed serial port.</li>
+<li>UNO Q compile: 91,184 bytes flash (11%), 37,096 bytes RAM (14%).</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Values are <strong>modeled</strong> from CAD and the fan datasheet, not measured on the
+  physical grinder. Real trials replace them once the shell is printed.</li>
+<li>420 cm³ is derived from the exported STL; if OnShape reports a different
+  enclosed volume, change it in <code>TestCases.h</code>.</li>
+<li><code>kFanUtilisation = 0.032</code> is calibrated to this shell so datasheet LPM values
+  stay usable; it should be re-checked against the first real trial.</li>
+</ul>
