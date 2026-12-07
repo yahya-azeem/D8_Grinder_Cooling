@@ -87,10 +87,8 @@ from the CAD dimensions and fan rating rather than being assumed.
 
 ## Why Iteration 1 failed on one case, and the change made
 
-With only 4.5 cm² of vent area, passive flow is small, so the fan does the
-work. At 95 LPM the model predicts 8 cycles, short of D6; 120 LPM reaches 10.
-For Iteration 2 the team kept the same vents and raised fan airflow to 145 LPM,
-which lifted the best predicted result to 16 cycles.
+Small vents, so the fan does the work. 95 LPM → 8. 120 LPM → 10. Iteration 2
+keeps the vents and raises the fan: 145 LPM → 16.
 
 ## Build plan / timeline status
 

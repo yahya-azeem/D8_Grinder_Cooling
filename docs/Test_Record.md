@@ -24,10 +24,8 @@ cycles before the thermal cutout, against the D6 target of **10 cycles**.
 | 2 | 95 LPM | 7.56 /min | 286 s | 4.05× | **8** | FAIL |
 | 3 | 120 LPM | 9.46 /min | 241 s | 4.82× | **10** | PASS |
 
-**Why.** The two small vents give little passive flow, so the fan does most of
-the work. At 95 LPM the shell still hits 55 K during cycle 9, so 8 cycles
-complete. At 120 LPM the time constant drops to 241 s and cycle 11 is the first
-to trip — 10 cycles, exactly on target.
+**Why.** Small vents, so the fan does the work. 95 LPM → 8. 120 LPM → 10.
+Target met.
 
 ## Iteration 2 — stronger 30 mm fan
 
@@ -37,10 +35,7 @@ to trip — 10 cycles, exactly on target.
 | 2 | 140 LPM | 10.99 /min | 214 s | 5.44× | **13** | PASS |
 | 3 | 145 LPM | 11.37 /min | 208 s | 5.59× | **16** | PASS |
 
-**Why.** More fan airflow shortens tau to 214 s and then 208 s. The trip point
-moves out to cycle 14 and cycle 17, so 13 and 16 cycles complete — 3 and 6
-cycles of margin over D6. Vent area is fixed at 4.5 cm², so the change is the
-fan.
+**Why.** Bigger fan, same vents. 140 LPM → 13. 145 LPM → 16. Margin +3 and +6.
 
 ## Against D6
 
