@@ -1,5 +1,4 @@
-// Compiles the real sketch with an Arduino stub and checks its Serial output.
-// This is the closest thing to "running it" without the board attached.
+// Runs the real sketch with a stubbed Serial and checks the output.
 
 #include <cstdio>
 #include <cstdlib>

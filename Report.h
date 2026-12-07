@@ -2,9 +2,7 @@
 
 #include "CoolingModel.h"
 
-// Minimal output abstraction so the exact same report text is produced by the
-// Arduino sketch (Serial) and by the host simulation (stdout). This is what
-// makes the Serial Monitor output testable.
+// Same report on Serial and on a PC.
 class TextSink {
  public:
   virtual ~TextSink() {}

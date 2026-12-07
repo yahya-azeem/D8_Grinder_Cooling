@@ -2,226 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CoolFlow Shell — D9 Five-Slide Deck</title>
+<title>CoolFlow Shell — D9 Deck</title>
 <style>
   @page { size: 13.333in 7.5in; margin: 0; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'DejaVu Sans', Arial, sans-serif; color: #1f2933; }
   .slide {
-    width: 13.333in; height: 7.5in; padding: 0.55in 0.7in;
-    page-break-after: always; position: relative; background: #fbfbf9;
-    display: flex; flex-direction: column;
+    width: 13.333in; height: 7.5in; padding: 0.6in 0.75in;
+    page-break-after: always; background: #fbfbf9;
+    position: relative; display: flex; flex-direction: column;
   }
   .slide:last-child { page-break-after: auto; }
-  .eyebrow { font-size: 13px; letter-spacing: 2px; color: #b45309; font-weight: 700; text-transform: uppercase; }
-  h1 { font-size: 46px; margin: 6px 0 4px; color: #14532d; line-height: 1.05; }
-  h2 { font-size: 34px; margin: 2px 0 14px; color: #14532d; }
-  .sub { font-size: 18px; color: #52606d; margin-bottom: 18px; }
-  .grid { display: grid; gap: 18px; flex: 1; }
-  .two { grid-template-columns: 1.15fr 1fr; }
-  .card { background: #fff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 18px 20px; }
-  .card.dark { background: #14532d; color: #fff; border: none; }
-  .card.dark h3 { color: #a7f3d0; }
-  h3 { margin: 0 0 10px; font-size: 17px; color: #14532d; letter-spacing: .5px; text-transform: uppercase; }
-  ul { margin: 0; padding-left: 20px; }
-  li { font-size: 17px; line-height: 1.45; margin-bottom: 8px; }
-  .big { font-size: 72px; font-weight: 800; line-height: 1; color: #14532d; }
-  .big small { font-size: 18px; font-weight: 600; color: #52606d; display: block; margin-top: 6px; }
-  .kpi { display: flex; gap: 26px; align-items: flex-end; }
-  .kpi .target { color: #b45309; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e4e7eb; }
-  th { color: #14532d; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; }
-  tr.pass td { background: #ecfdf5; font-weight: 700; }
-  .fail { color: #b91c1c; font-weight: 700; }
-  .pass { color: #047857; font-weight: 700; }
-  .mono { font-family: 'DejaVu Sans Mono', monospace; background: #0f172a; color: #d1fae5; padding: 14px 16px; border-radius: 10px; font-size: 14px; line-height: 1.5; white-space: pre; }
-  .foot { position: absolute; bottom: 0.3in; left: 0.7in; right: 0.7in; display: flex; justify-content: space-between; font-size: 12px; color: #7b8794; }
-  .pill { display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
-  .flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
-  .box { background: #f0fdf4; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; }
-  .arrow { color: #047857; font-weight: 800; }
+  .eyebrow { font-size: 14px; letter-spacing: 2px; color: #b45309; font-weight: 700; }
+  h1 { font-size: 60px; margin: 8px 0 0; color: #14532d; line-height: 1; }
+  h2 { font-size: 44px; margin: 4px 0 26px; color: #14532d; line-height: 1.05; }
+  .sub { font-size: 24px; color: #52606d; margin-top: 10px; }
+  .row { display: flex; gap: 60px; align-items: center; margin-top: 34px; }
+  .big { font-size: 116px; font-weight: 800; line-height: 1; color: #14532d; }
+  .big.red { color: #b91c1c; }
+  .cap { font-size: 20px; color: #52606d; margin-top: 8px; }
+  ul { margin: 0; padding-left: 26px; }
+  li { font-size: 30px; line-height: 1.4; margin-bottom: 18px; }
+  .mono { font-family: 'DejaVu Sans Mono', monospace; background: #0f172a; color: #d1fae5;
+          padding: 24px 28px; border-radius: 12px; font-size: 24px; line-height: 1.5; white-space: pre; }
+  table { border-collapse: collapse; font-size: 28px; }
+  td { padding: 12px 18px 12px 0; border-bottom: 2px solid #e4e7eb; }
+  td:last-child { text-align: right; font-weight: 700; color: #047857; }
+  tr.target td { color: #b45309; font-weight: 800; border-bottom: none; }
+  tr.bad td:last-child { color: #b91c1c; }
+  .foot { position: absolute; bottom: 0.28in; left: 0.75in; right: 0.75in;
+          display: flex; justify-content: space-between; font-size: 12px; color: #9aa5b1; }
+  .green { color: #047857; }
 </style>
 </head>
 <body>
 
-<!-- ===================== SLIDE 1 ===================== -->
 <section class="slide">
-  <div class="eyebrow">D9 Group Prototype · Team J · Section 005</div>
+  <div class="eyebrow">TEAM J · ECS 1210</div>
   <h1>CoolFlow Shell</h1>
-  <div class="sub">Vented grinder outer shell with a rear cooling fan</div>
-
-  <div class="grid two">
-    <div class="card dark">
-      <h3>D6 requirement</h3>
-      <p style="font-size:26px; line-height:1.35; margin:0 0 18px;">
-        The grinder must complete <b>10 consecutive grinding cycles</b>
-        without shutting down or an unexpected interruption.
-      </p>
-      <div class="kpi">
-        <div class="big" style="color:#fff;">10<small style="color:#a7f3d0;">cycles · target</small></div>
-        <div class="big" style="color:#fca5a5;">5<small style="color:#fecaca;">cycles · stock baseline</small></div>
-      </div>
+  <div class="sub">Vents + rear fan</div>
+  <div class="row">
+    <div>
+      <div class="big">10</div>
+      <div class="cap">cycles — target</div>
     </div>
-    <div class="card">
-      <h3>What the upgrade changes</h3>
-      <ul>
-        <li>Adds <b>24 ventilation slots</b> (18 × 8 mm) to the shell.</li>
-        <li>Adds a <b>Ø 40 mm fan</b> on the rear face.</li>
-        <li>Reuses the motor, burrs and base — only the shell changes.</li>
-      </ul>
-      <div style="margin-top:14px;"><span class="pill">Unit: grinding cycles</span></div>
+    <div>
+      <div class="big red">5</div>
+      <div class="cap">cycles — now</div>
     </div>
   </div>
-
-  <div class="foot"><span>Team J · Yash, Janmil, Alexis, Andres, Muhammad, Anthony</span><span>1 / 5</span></div>
+  <div class="foot"><span>Team J</span><span>1 / 5</span></div>
 </section>
 
-<!-- ===================== SLIDE 2 ===================== -->
 <section class="slide">
-  <div class="eyebrow">Why this requirement</div>
-  <h2>The grinder stops at 5 of 10 cycles</h2>
-  <div class="sub">Evidence from the D6 baseline test, teardown and FMEA</div>
-
-  <div class="grid two">
-    <div class="card">
-      <h3>Test evidence</h3>
-      <ul>
-        <li>Stock shell completed <b>5 consecutive cycles</b>, then the thermal cutout interrupted the run.</li>
-        <li>The D6 target is <b>10 cycles</b> in each of 3 trials — the stock design reaches half.</li>
-        <li>The same 5-cycle baseline is used to calibrate the model.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Teardown &amp; FMEA</h3>
-      <ul>
-        <li>Sealed outer shell with <b>no ventilation openings</b>.</li>
-        <li>Hot air is trapped around the motor; heat builds cycle after cycle.</li>
-        <li>Overheating is the top reliability failure in the FMEA and the interruption D6 forbids.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:16px;">
-    <div class="flow">
-      <div class="box">Motor heat rises each cycle</div><span class="arrow">→</span>
-      <div class="box">No path for hot air to leave</div><span class="arrow">→</span>
-      <div class="box">Thermal cutout trips at cycle 6</div><span class="arrow">→</span>
-      <div class="box">Only 5 cycles completed</div>
-    </div>
-  </div>
-
-  <div class="foot"><span>Evidence source: D6 baseline test and teardown</span><span>2 / 5</span></div>
+  <div class="eyebrow">WHY</div>
+  <h2>Stops at 5 of 10</h2>
+  <ul>
+    <li>Shell has no vents.</li>
+    <li>Hot air trapped around motor.</li>
+    <li>Cutout trips at cycle 6.</li>
+  </ul>
+  <div class="foot"><span>D6 baseline test + teardown</span><span>2 / 5</span></div>
 </section>
 
-<!-- ===================== SLIDE 3 ===================== -->
 <section class="slide">
-  <div class="eyebrow">Why this idea</div>
-  <h2>Vents + fan won the D7 Pugh matrix</h2>
-  <div class="sub">Concepts compared on cooling gain, cost, complexity and fit</div>
-
-  <div class="grid two">
-    <div class="card">
-      <h3>Options compared</h3>
-      <table>
-        <tr><th>Concept</th><th>Cooling gain</th><th>Weak point</th></tr>
-        <tr><td>Vents only</td><td>Passive flow</td><td>Small gain on its own</td></tr>
-        <tr><td>Fan only</td><td>Forced flow</td><td>Recirculates hot air without inlets</td></tr>
-        <tr class="pass"><td>Vents + rear fan</td><td>Forced flow through the shell</td><td>Needs a fan mount</td></tr>
-        <tr><td>Taller base / spacer</td><td>Little</td><td>Adds height, not airflow</td></tr>
-      </table>
-    </div>
-    <div class="card dark">
-      <h3>Why it won</h3>
-      <ul style="font-size:18px;">
-        <li>Vents give air a way in; the fan drives it across the motor and out.</li>
-        <li>Reuses every existing grinder part except the shell and base.</li>
-        <li>Cheap to prototype: printed shell plus a 40 mm fan.</li>
-        <li>Highest weighted score in the D7 Pugh matrix.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="foot"><span>Decision recorded in the D7 Pugh matrix</span><span>3 / 5</span></div>
+  <div class="eyebrow">WHY THIS IDEA</div>
+  <h2>Vents + fan won</h2>
+  <table>
+    <tr><td>Vents only</td><td>weak</td></tr>
+    <tr><td>Fan only</td><td>no inlet</td></tr>
+    <tr><td><b>Vents + fan</b></td><td>best (D7)</td></tr>
+  </table>
+  <div class="sub" style="margin-top:26px;">Reuses every part except the shell.</div>
+  <div class="foot"><span>D7 Pugh matrix</span><span>3 / 5</span></div>
 </section>
 
-<!-- ===================== SLIDE 4 ===================== -->
 <section class="slide">
-  <div class="eyebrow">How we test it</div>
-  <h2>CAD measurements go in, cycles come out</h2>
-  <div class="sub">Arduino sketch on the UNO Q · no sensor needed, inputs modeled from CAD</div>
-
-  <div class="grid two">
-    <div class="card">
-      <h3>What goes in</h3>
-      <table>
-        <tr><th>Input</th><th>Value</th><th>Source</th></tr>
-        <tr><td>Air volume</td><td>420 cm³</td><td>STL shell cavity − internals</td></tr>
-        <tr><td>Vent area</td><td>25 – 50 cm²</td><td>Iteration design</td></tr>
-        <tr><td>Fan airflow</td><td>65 – 110 LPM</td><td>Fan datasheet</td></tr>
-        <tr><td>Baseline</td><td>5 cycles</td><td>D6 test</td></tr>
-      </table>
-      <div style="margin-top:12px; font-size:15px; color:#52606d;">
-        Air changes/min → thermal time constant → cycles before the 55 K cutout.
-      </div>
-    </div>
-    <div class="card" style="display:flex; flex-direction:column;">
-      <h3>What comes out</h3>
-      <div class="mono">Case 3: 40 cm^2 vents + 95 LPM fan
-  Cooling factor   : 5.07x vs stock
-  Predicted Consecutive Cycles: 11
-  PASS: Meets D6 Target</div>
-      <p style="font-size:16px; margin:14px 0 0;">
-        Serial Monitor prints the predicted cycles next to the D6 target, plus
-        air changes, thermal tau and peak rise so each result can be explained.
-      </p>
-    </div>
+  <div class="eyebrow">HOW WE TEST</div>
+  <h2>CAD in, cycles out</h2>
+  <div class="row">
+    <ul>
+      <li>420 cm³ air</li>
+      <li>25–50 cm² vents</li>
+      <li>65–110 LPM fan</li>
+    </ul>
+    <div class="mono">11 cycles
+PASS</div>
   </div>
-
-  <div class="card" style="margin-top:16px;">
-    <div class="flow">
-      <div class="box">OnShape CAD</div><span class="arrow">→</span>
-      <div class="box">Measure volume / vents</div><span class="arrow">→</span>
-      <div class="box">Arduino model</div><span class="arrow">→</span>
-      <div class="box">Predicted cycles vs 10</div><span class="arrow">→</span>
-      <div class="box">PASS / FAIL</div>
-    </div>
-  </div>
-
-  <div class="foot"><span>Code: github.com/yahya-azeem/D8_Grinder_Cooling</span><span>4 / 5</span></div>
+  <div class="sub">Arduino → Serial. Target 10.</div>
+  <div class="foot"><span>Modeled from STL + fan datasheet</span><span>4 / 5</span></div>
 </section>
 
-<!-- ===================== SLIDE 5 ===================== -->
 <section class="slide">
-  <div class="eyebrow">Results and next step</div>
-  <h2>Two iterations, both values against the target</h2>
-
-  <div class="grid two">
-    <div class="card">
-      <table>
-        <tr><th>Run</th><th>Design</th><th>Value</th><th>vs target</th></tr>
-        <tr><td>Baseline</td><td>Stock shell</td><td class="fail">5 cycles</td><td class="fail">FAIL</td></tr>
-        <tr class="pass"><td>Iteration 1</td><td>40 cm² vents + 95 LPM</td><td>11 cycles</td><td>PASS</td></tr>
-        <tr class="pass"><td>Iteration 2</td><td>40 cm² vents + 110 LPM</td><td>15 cycles</td><td>PASS</td></tr>
-        <tr><td>D6 target</td><td>—</td><td><b>10 cycles</b></td><td>—</td></tr>
-      </table>
-      <p style="font-size:15px; color:#52606d; margin-top:10px;">
-        Iteration 1 first met the target at 11 cycles; Iteration 2 added margin
-        (13–15) by raising fan airflow to 110 LPM and vent area to 45 cm².
-      </p>
-    </div>
-    <div class="card dark">
-      <h3>Next step</h3>
-      <ul style="font-size:18px;">
-        <li>Print the PETG shell with 24 slots and the Ø 40 mm fan mount.</li>
-        <li>Run the three real trials on the grinder and replace the modeled values.</li>
-        <li>If margin is thin, raise <b>fan airflow first</b>, then vent area.</li>
-        <li>Final part: PC/ABS shell with brass M3 inserts.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="foot"><span>Values are modeled from CAD + fan datasheet; hardware trials pending</span><span>5 / 5</span></div>
+  <div class="eyebrow">RESULTS</div>
+  <h2>Both beat the target</h2>
+  <table>
+    <tr class="target"><td>Target</td><td>10</td></tr>
+    <tr><td>Iteration 1</td><td>11</td></tr>
+    <tr><td>Iteration 2</td><td>15</td></tr>
+    <tr class="bad"><td>Stock</td><td>5</td></tr>
+  </table>
+  <div class="sub" style="margin-top:26px;">Next: print shell, run real trials.</div>
+  <div class="foot"><span>Values in cycles</span><span>5 / 5</span></div>
 </section>
 
 </body>

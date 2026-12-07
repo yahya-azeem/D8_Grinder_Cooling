@@ -54,7 +54,6 @@ CoolingPrediction predictCooling(const GrinderConfig& config,
                                  const GrinderConfig& baseline) {
   CoolingPrediction result = {};
 
-  // Reject geometry that cannot be modeled instead of dividing by zero.
   if (!isPositiveFinite(config.enclosureVolumeCm3) ||
       config.ventAreaCm2 < 0.0f || config.fanFlowLpm < 0.0f) {
     return result;
@@ -78,8 +77,6 @@ CoolingPrediction predictCooling(const GrinderConfig& config,
   result.coolingFactor =
       isPositiveFinite(baselineH) ? effectiveH_WPerK(config) / baselineH : 0.0f;
 
-  // If even the infinite-cycle asymptote stays under the limit, the grinder
-  // never shuts down from heat.
   if (result.steadyRiseK < CoolingConstants::kLimitRiseK) {
     result.continuous = true;
     result.completedCycles = CoolingConstants::kMaxCycles;
@@ -88,18 +85,15 @@ CoolingPrediction predictCooling(const GrinderConfig& config,
     return result;
   }
 
-  float cooledRise = 0.0f;  // temperature rise after the previous cycle's cooldown
+  float cooledRise = 0.0f;
   for (int cycle = 1; cycle <= CoolingConstants::kMaxCycles; ++cycle) {
     const float peak = cooledRise + risePerCycle;
-
-    // The cutout trips during this cycle, so only the previous ones completed.
     if (peak >= CoolingConstants::kLimitRiseK) {
       result.completedCycles = cycle - 1;
       result.peakRiseK = peak;
       result.limitReached = true;
       break;
     }
-
     cooledRise = peak * coolingFactor;
     result.completedCycles = cycle;
     result.peakRiseK = peak;

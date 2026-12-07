@@ -16,8 +16,8 @@
   </style>
 
   <rect width="1400" height="900" fill="#fbfbf9"/>
-  <text class="t h" x="60" y="60">CoolFlow Shell — Design Sketch (Iteration 2)</text>
-  <text class="t sub" x="60" y="88">Team J · ECS 1210 · grinder outer shell with ventilation openings and a rear cooling fan</text>
+  <text class="t h" x="60" y="60">CoolFlow Shell — Design Sketch</text>
+  <text class="t sub" x="60" y="88">Team J · vents + rear fan</text>
 
   <!-- ================= FRONT VIEW ================= -->
   <text class="t lbl" x="150" y="125" font-weight="700">FRONT VIEW</text>
@@ -136,17 +136,12 @@
   <text class="t lbl" x="1210" y="408" font-size="14">PC/ABS, snap fit</text>
   <line x1="925" y1="420" x2="1315" y2="420" stroke="#d9e2ec" stroke-width="1"/>
 
-  <text class="t lbl" x="925" y="452" font-weight="700">Why these materials</text>
-  <text class="t lbl" x="925" y="478">PETG prints cleanly and survives ~70 °C,</text>
-  <text class="t lbl" x="925" y="502">enough for the prototype fan test.</text>
-  <text class="t lbl" x="925" y="534">PC/ABS keeps stiffness and impact strength</text>
-  <text class="t lbl" x="925" y="558">at motor temperatures for the final part.</text>
+  <text class="t lbl" x="925" y="452" font-weight="700">Key dimensions</text>
+  <text class="t lbl" x="925" y="478">Body Ø 78.6 mm · height 178.6 mm</text>
+  <text class="t lbl" x="925" y="502">Shell 123 mm · wall 0.9 mm</text>
+  <text class="t lbl" x="925" y="526">Vent slot 18 × 8 mm · 24 slots</text>
+  <text class="t lbl" x="925" y="550">Fan Ø 40 mm, rear</text>
+  <text class="t lbl" x="925" y="574">Final material: PC/ABS</text>
 
-  <text class="t lbl" x="925" y="600" font-weight="700">Key dimensions</text>
-  <text class="t lbl" x="925" y="626">Body Ø 78.6 mm · overall height 178.6 mm</text>
-  <text class="t lbl" x="925" y="650">Shell section 123 mm · wall 0.9 mm</text>
-  <text class="t lbl" x="925" y="674">Vent slot 18 × 8 mm · 24 slots</text>
-  <text class="t lbl" x="925" y="698">Fan opening Ø 40 mm, rear face</text>
-
-  <text class="t sub" x="60" y="880">Modeled in OnShape (ECS1210_A) · dimensions measured from the exported STL · sketch is illustrative, not to exact scale.</text>
+  <text class="t sub" x="60" y="880">Measured from ECS1210_A.stl</text>
 </svg>

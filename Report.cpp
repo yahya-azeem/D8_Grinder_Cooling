@@ -4,8 +4,7 @@
 
 namespace {
 
-// Small fixed-size line builder. Avoids printf("%f") because float formatting
-// is not enabled by default on every Arduino core.
+// Manual float formatting: printf("%f") is not enabled on every Arduino core.
 class Line {
  public:
   Line() : length_(0) { buffer_[0] = '\0'; }
@@ -202,8 +201,7 @@ void printIterationSummary(TextSink& out, int iteration, int caseCount,
   if (passedCount == caseCount) {
     line.add(" result: PASS - all trials complete 10+ cycles");
   } else if (passedCount == caseCount - 1) {
-    // Case 1 is always the stock baseline (5 cycles), so the design cases
-    // all passing means only the control failed.
+    // Case 1 is the stock baseline, so all design cases passed.
     line.add(" result: PASS - all design cases complete 10+ cycles");
   } else if (passedCount > 0) {
     line.add(" result: PARTIAL - target met on some cases, keep tuning");

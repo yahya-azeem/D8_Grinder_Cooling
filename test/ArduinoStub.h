@@ -1,7 +1,6 @@
 #pragma once
 
-// Minimal Arduino API stub so the real .ino sketch can be compiled and run on
-// a normal PC. Only the pieces this sketch uses are implemented.
+// Minimal Arduino stub for running the sketch on a PC.
 
 #include <cstddef>
 #include <cstdio>

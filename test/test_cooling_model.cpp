@@ -1,4 +1,4 @@
-// Host-side unit tests for the cooling model.
+// Unit tests for the cooling model.
 
 #include <cmath>
 #include <cstdio>

@@ -1,9 +1,4 @@
-// Host-side simulation of the sketch: prints exactly what the Serial Monitor
-// would show, without needing the board.
-//
-// Default: runs the three Iteration 1 cases.
-// With overrides: runs one custom case, e.g.
-//   ./build/simulate --volume 1200 --vents 34.5 --fan 95 --label "Measured CAD"
+// Prints the Serial output on a PC. With --volume/--vents/--fan, runs one custom case.
 
 #include <cstdio>
 #include <cstdlib>
